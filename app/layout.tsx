@@ -3,7 +3,6 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import Script from "next/script";
 import { SITE } from "@/lib/site";
 import { hasImage } from "@/components/Foto";
-import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -48,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F2A3D",
+  themeColor: "#03060D",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

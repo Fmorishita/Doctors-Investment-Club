@@ -231,7 +231,7 @@
     const r = m.sec.getBoundingClientRect();
     if (r.bottom < -vh || r.top > vh * 1.5) return;
     const total = Math.max(1, r.height - vh);
-    const p = RM ? 1 : clamp((vh * 0.35 - r.top) / total, 0, 1);
+    const p = RM ? 1 : clamp((vh * 0.75 - r.top) / (total * 0.9 + vh * 0.25), 0, 1);
     const n = Math.round(p * m.words.length);
     if (n !== m.lit) {
       m.words.forEach((w, i) => w.classList.toggle('is-lit', i < n));
@@ -662,10 +662,42 @@
     form.elements.nombre.addEventListener('input', () => err('nombre', false));
     form.elements.whatsapp.addEventListener('input', () => err('whatsapp', false));
     form.elements.acepta.addEventListener('change', () => err('acepta', false));
-    form.addEventListener('submit', (e) => {
+    const started = Date.now();
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!check(3)) return;
-      const parts = form.elements.nombre.value.trim().split(/\s+/);
+      const el = form.elements;
+      const perfilChip = $('.chips[data-group="perfil"] .chip.is-on', form);
+      const eventId = `dic-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      send.classList.add('sending');
+      send.textContent = 'Enviando…';
+      err('server', false);
+      try {
+        const res = await fetch('/api/solicitud', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            perfil: val('perfil'), perfilLabel: perfilChip ? perfilChip.textContent.trim() : '',
+            interes: val('interes'), horario: val('horario'),
+            nombre: el.nombre.value, especialidad: el.especialidad.value, ciudad: el.ciudad.value,
+            lada: el.lada.value, whatsapp: el.whatsapp.value, correo: el.correo.value,
+            cedula: el.cedula.value, invito: el.invito.value, acepta: el.acepta.checked,
+            website: el.website.value, elapsed: Date.now() - started, eventId,
+            page: location.href, referrer: d.referrer,
+          }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || 'No pudimos enviar tu solicitud.');
+        if (window.fbq) window.fbq('track', 'Lead', { content_name: 'consulta_admision', perfil: val('perfil') }, { eventID: eventId });
+      } catch (ex) {
+        const s = $('[data-err="server"]', form);
+        s.textContent = `${ex.message} Intenta de nuevo o escríbele a Fran por WhatsApp.`;
+        s.hidden = false;
+        send.classList.remove('sending');
+        send.textContent = 'Enviar mi solicitud';
+        return;
+      }
+      const parts = el.nombre.value.trim().split(/\s+/);
       const first = /^dra?\.?$/i.test(parts[0]) && parts[1] ? `${parts[0]} ${parts[1]}` : parts[0];
       $('[data-first]', form).textContent = first ? `, ${first}` : '';
       steps.forEach((s) => s.classList.remove('is-on'));
@@ -766,6 +798,12 @@
     map.forEach((_, el) => io.observe(el));
   }
 
+  const litEls = $$('.reqs li, .mini li, .day li, .agenda li, .perks li, .pillars li');
+  function updLit() {
+    const mark = vh * 0.72;
+    litEls.forEach((el) => { el.classList.toggle('is-lit', RM || el.getBoundingClientRect().top < mark); });
+  }
+
   /* utilidades */
   function once(el, fn, threshold = 0.3) {
     if (!el) return;
@@ -787,6 +825,7 @@
     if (stp) updSteps(stp);
     const more = card ? updCard(card) : false;
     updBar();
+    updLit();
     if (more) tick();
   }
   function tick() {

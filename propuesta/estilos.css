@@ -20,7 +20,7 @@
   --line: rgba(233, 227, 214, .11);
   --foil: linear-gradient(105deg, #8C6A30 0%, #E7CC90 18%, #FFF4D6 30%, #D2AC63 46%, #9A7536 60%, #EAD29C 78%, #B48D47 100%);
   --foil-loop: linear-gradient(105deg, #8C6A30 0%, #E7CC90 18%, #FFF4D6 30%, #D2AC63 46%, #9A7536 60%, #EAD29C 78%, #8C6A30 100%);
-  --serif: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;
+  --serif: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --ease-in: cubic-bezier(.22, 1, .36, 1);
@@ -410,7 +410,7 @@ button, input, select { font: inherit; color: inherit; }
 .is-ready .hero__trust { transition-delay: 1.25s; }
 
 /* ---------- 2. Manifiesto ---------- */
-.manifiesto { position: relative; height: 230vh; }
+.manifiesto { position: relative; height: 160vh; }
 .manifiesto__pin {
   position: sticky;
   top: 0;
@@ -1556,3 +1556,30 @@ legend:focus { outline: none; }
   .step > div { opacity: .36; transition: opacity .5s; }
   .step.is-on > div { opacity: 1; }
 }
+
+/* ---------- Tipografía legible (una sola familia) ---------- */
+.h2, .hero__h, .manifiesto__txt, .step h3, .ticket__admit span, .marquee__track, .profile__quote,
+.bonus__h, .rank h3, .doubt__q, legend, .fdone__h, .cierre__h, .menu__nav a, .foot__name,
+.phone__clock, .gauge__n, .lens__num span, .coin__fm, .mcard__name {
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.hero__h { line-height: 1; letter-spacing: -.045em; }
+.h2 { line-height: 1.04; }
+.hero__sub, .profile__quote, .ticket__admit span, .mcard__name { font-weight: 500; letter-spacing: -.02em; }
+.manifiesto__txt { font-weight: 500; line-height: 1.18; }
+.doubt__q, .step h3, .rank h3 { font-weight: 600; letter-spacing: -.025em; }
+.lead, .hero__lead { color: #B4C0D4; }
+.mw { opacity: .2; transition: opacity .25s linear, color .3s, text-shadow .4s; }
+
+/* ---------- Números y marcas que se encienden en dorado al bajar ---------- */
+.reqs span, .mini span, .day time, .agenda time, .perks svg { transition: background .5s, color .5s, box-shadow .6s, text-shadow .6s; }
+.reqs li.is-lit span, .mini li.is-lit span {
+  background: var(--foil); color: #1A1204;
+  box-shadow: 0 0 0 5px rgba(216,178,106,.1), 0 0 22px rgba(216,178,106,.5);
+}
+.day li.is-lit time, .agenda li.is-lit time { color: var(--gold-hi); text-shadow: 0 0 14px rgba(216,178,106,.7); }
+.perks li.is-lit svg { background: var(--foil); color: var(--ink); box-shadow: 0 0 16px rgba(216,178,106,.6); }
+.pillars li svg { transition: background .5s, color .5s, box-shadow .6s; }
+.pillars li.is-lit svg { background: var(--foil); color: #1A1204; box-shadow: 0 0 22px rgba(216,178,106,.5); }
+.sending { opacity: .6; pointer-events: none; }
