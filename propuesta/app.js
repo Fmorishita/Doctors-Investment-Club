@@ -592,6 +592,14 @@
     const head = $('.form__head', form);
     let at = 1;
 
+    // Enlace de invitación de un miembro (?ref=CODIGO): se recuerda y llena "¿Quién te invitó?".
+    try {
+      const ref = new URLSearchParams(location.search).get('ref');
+      if (ref && /^[A-Z0-9-]{3,24}$/i.test(ref)) localStorage.setItem('dic_ref', ref.toUpperCase());
+      const guardado = localStorage.getItem('dic_ref');
+      if (guardado && form.elements.invito && !form.elements.invito.value) form.elements.invito.value = `Código ${guardado}`;
+    } catch (e) { /* almacenamiento no disponible */ }
+
     $$('.chips', form).forEach((group) => {
       $$('.chip', group).forEach((c) => { if (!c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed', 'false'); });
       group.addEventListener('click', (e) => {
