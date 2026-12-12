@@ -12,6 +12,9 @@ import { crearSesion, borrarSesion } from "@/lib/portal/session";
 import { getStore, type TablaBorrable } from "@/lib/portal/store";
 import type { CategoriaDocumento, EstadoEtapa, EstadoInversion, EstadoMiembro, Pago, ResultadoAccion, TipoInversion, TipoNota } from "@/lib/portal/types";
 
+/** Link privado del portal de obra (Legacy Capital), el único destino permitido para el botón de obra. */
+const ENLACE_OBRA = /^https:\/\/(www\.)?legacycapitalmx\.com\/mi-inversion\/[a-f0-9]{16,64}$/;
+
 // ---------- utilidades de validación ----------
 const txt = (fd: FormData, k: string, max = 300) => String(fd.get(k) ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 const largo = (fd: FormData, k: string, max = 4000) => String(fd.get(k) ?? "").replace(/\r/g, "").trim().slice(0, max);
@@ -188,6 +191,8 @@ export async function guardarInversion(_prev: ResultadoAccion | undefined, fd: F
   if (!miembroId || !(await store.miembro(miembroId))) return error("Falta el miembro.");
   if (nombre.length < 3) return error("Escribe el nombre del inmueble.");
   if (montoTotal < 0) return error("Revisa el monto.");
+  const enlaceObra = txt(fd, "enlaceObra", 200);
+  if (enlaceObra && !ENLACE_OBRA.test(enlaceObra)) return error("El link de obra debe ser el de legacycapitalmx.com/mi-inversion/ que da el panel de obra.");
 
   const datos = {
     miembroId,
@@ -203,6 +208,7 @@ export async function guardarInversion(_prev: ResultadoAccion | undefined, fd: F
     entregaEstimada: fecha(fd, "entregaEstimada"),
     valorEstimado: num(fd, "valorEstimado"),
     rendimientoEstimado: txt(fd, "rendimientoEstimado", 300),
+    enlaceObra,
     estado: uno(txt(fd, "estado", 12), ["activa", "entregada", "liquidada", "pausada"] as const, "activa") as EstadoInversion,
     resumen: largo(fd, "resumen", 1500),
   };
@@ -288,6 +294,7 @@ export async function guardarAvance(fd: FormData) {
     entregaEstimada: inv.entregaEstimada,
     valorEstimado: inv.valorEstimado,
     rendimientoEstimado: inv.rendimientoEstimado,
+    enlaceObra: inv.enlaceObra,
     estado: inv.estado,
     resumen: inv.resumen,
   });

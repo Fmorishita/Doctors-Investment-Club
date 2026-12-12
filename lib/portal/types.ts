@@ -85,6 +85,8 @@ export interface Inversion {
   entregaEstimada: string | null;
   valorEstimado: number | null;
   rendimientoEstimado: string;
+  /** Link privado al portal de obra en legacycapitalmx.com/mi-inversion/<código>, si lo hay. */
+  enlaceObra?: string;
   estado: EstadoInversion;
   resumen: string;
   etapas: Etapa[];

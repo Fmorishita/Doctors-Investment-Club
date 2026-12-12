@@ -72,6 +72,7 @@ function inversion(f: Fila): Inversion {
     entregaEstimada: d(f.entrega_estimada),
     valorEstimado: nn(f.valor_estimado),
     rendimientoEstimado: s(f.rendimiento_estimado),
+    enlaceObra: s(f.enlace_obra),
     estado: (s(f.estado) || "activa") as Inversion["estado"],
     resumen: s(f.resumen),
     etapas: ((f.etapas as Fila[]) || []).map(
@@ -181,6 +182,7 @@ export function crearStoreSupabase(): PortalStore {
         entrega_estimada: i.entregaEstimada || "",
         valor_estimado: i.valorEstimado ?? "",
         rendimiento_estimado: i.rendimientoEstimado,
+        ...(i.enlaceObra !== undefined ? { enlace_obra: i.enlaceObra } : {}),
         estado: i.estado,
         resumen: i.resumen,
         etapas: i.etapas || [],

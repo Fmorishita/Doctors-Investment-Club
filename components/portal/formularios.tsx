@@ -154,6 +154,10 @@ export function FormInversion({ inv, miembroId }: { inv?: Inversion; miembroId: 
         <input name="rendimientoEstimado" defaultValue={inv?.rendimientoEstimado} placeholder="Plusvalía estimada de 10 a 16% a la entrega." />
       </label>
       <label className="pt-campo">
+        <span>Link del portal de obra (opcional)</span>
+        <input name="enlaceObra" type="url" defaultValue={inv?.enlaceObra} placeholder="https://legacycapitalmx.com/mi-inversion/..." />
+      </label>
+      <label className="pt-campo">
         <span>Resumen para el miembro</span>
         <textarea name="resumen" rows={3} defaultValue={inv?.resumen} placeholder="Qué compró, en qué condiciones y qué sigue, en dos o tres líneas." />
       </label>

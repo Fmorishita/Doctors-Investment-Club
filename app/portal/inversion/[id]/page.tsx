@@ -49,6 +49,13 @@ export default async function Expediente({ params }: { params: Promise<{ id: str
           )}
         </p>
         {inv.resumen && <p className="pt-lead">{inv.resumen}</p>}
+        {inv.enlaceObra && (
+          <p>
+            <a className="pt-btn pt-btn--oro" href={inv.enlaceObra} target="_blank" rel="noopener noreferrer">
+              Ver fotos y videos de la obra
+            </a>
+          </p>
+        )}
       </header>
 
       <section className={`pt-hero-exp${esObra ? "" : " pt-hero-exp--ruta"}`} aria-label="Avance">
