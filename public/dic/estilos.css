@@ -1597,7 +1597,7 @@ legend:focus { outline: none; }
   gap: clamp(14px, 2.4vw, 28px);
   margin-top: clamp(32px, 5vw, 56px);
 }
-@media (min-width: 900px) { .fotos__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .fotos__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px; } }
 .foto { display: flex; flex-direction: column; gap: 14px; }
 .foto picture {
   display: block;
