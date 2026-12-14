@@ -11,7 +11,7 @@ const body = raw
   .replace(/<script src="app\.js"><\/script>/, "")
   // El acceso al portal solo aparece cuando el portal está encendido.
   .replace(/<!--portal-->([\s\S]*?)<!--\/portal-->/g, (_, html: string) => (conPortal ? html : ""));
-const V = "4";
+const V = "5";
 
 export default function Home() {
   return (
